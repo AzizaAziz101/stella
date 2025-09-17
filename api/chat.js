@@ -1,4 +1,4 @@
-const { chatHandler } = require("../openaiClient");
+const { chatHandler } = require("../mistralClient"); // Statt openaiClient
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -11,7 +11,10 @@ module.exports = async function handler(req, res) {
   req.on("end", async () => {
     try {
       const data = JSON.parse(body);
+      
+      // Aufruf des Mistral-ChatHandlers
       const reply = await chatHandler(data.message);
+      
       res.status(200).json({ reply });
     } catch (err) {
       console.error("Fehler in /api/chat:", err);
