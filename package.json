@@ -1,7 +1,7 @@
 {
   "name": "bella-chatbot",
   "version": "1.0.0",
-  "description": "Chatbot für das BellaCare Studio",
+  "description": "Chatbot für das BellaCare Studio mit Mistral API",
   "main": "api/chat.js",
   "scripts": {
     "start": "node api/chat.js"
